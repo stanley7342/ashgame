@@ -4471,12 +4471,15 @@ function buildGround(){
   flOn=!!flTS();flGroundOk=flOn;try{drawGround();texGround(g);drawElevFaces(g);for(const o of deco)drawDeco(o,sxOf(o.x,o.y),syOf(o.x,o.y))}catch(_){}
   building=false;ctx=mainCtx;camX=ocx;camY=ocy;ZK=ozk;
   lavaList=[];bloodList=[];const BG=LV()&&LV().gen==='grave'&&!isTown();for(let j=0;j<MH;j++)for(let i=0;i<MW;i++){const t=tile[j][i];if(t===4)lavaList.push([i,j]);else if(t===21||(t===11&&BG)){const h=((i*73856093)^(j*19349663))>>>0;bloodList.push([i,j,h%9===0?1:0])}}
-  glowList=deco.filter(o=>o.ty==='mush'&&o.v>.5);
+  glowList=deco.filter(o=>o.ty==='mush'&&o.v>.5);gChunk();
 }
+function visR(){const t=ctx.getTransform(),a=t.a||1,d=t.d||1,cw=ctx.canvas.width,ch=ctx.canvas.height;return [-t.e/a,-t.f/d,(cw-t.e)/a,(ch-t.f)/d]}
+function blitVis(img,ox,oy,sc){const iw=img.width,ih=img.height,[x0,y0,x1,y1]=visR();const sx0=Math.max(0,Math.floor((x0-ox)/sc)-1),sy0=Math.max(0,Math.floor((y0-oy)/sc)-1),sx1=Math.min(iw,Math.ceil((x1-ox)/sc)+1),sy1=Math.min(ih,Math.ceil((y1-oy)/sc)+1);if(sx1<=sx0||sy1<=sy0)return;ctx.drawImage(img,sx0,sy0,sx1-sx0,sy1-sy0,ox+sx0*sc,oy+sy0*sc,(sx1-sx0)*sc,(sy1-sy0)*sc)}
+let GCHK=[];function gChunk(){GCHK=[];if(!groundCv)return;try{const C=2048,w=groundCv.width,h=groundCv.height;for(let y=0;y<h;y+=C)for(let x=0;x<w;x+=C){const cw=Math.min(C,w-x),ch=Math.min(C,h-y),c=document.createElement('canvas');c.width=cw;c.height=ch;const g=c.getContext('2d');g.drawImage(groundCv,x,y,cw,ch,0,0,cw,ch);GCHK.push([c,x,y])}groundCv.width=groundCv.height=1}catch(_){GCHK=[]}}
 function blitGround(){
   if(groundCv&&!flGroundOk&&frame%20===0&&flTS())buildGround();
   if(!groundCv){drawGround();return}
-  if(GSC===1)ctx.drawImage(groundCv,Math.round(W/2-camX-GOX),Math.round(H/2-30-camY-GOY));else ctx.drawImage(groundCv,W/2-camX-GOX,H/2-30-camY-GOY,groundCv.width/GSC,groundCv.height/GSC);
+  {let ox=W/2-camX-GOX,oy=H/2-30-camY-GOY;if(GSC===1){ox=Math.round(ox);oy=Math.round(oy)}const k=1/GSC;if(GCHK.length){for(const [c,x,y] of GCHK)blitVis(c,ox+x*k,oy+y*k,k)}else blitVis(groundCv,ox,oy,k)}
   if(bloodList.length&&imOk(UX.briver)){const F=Math.floor(frame/16);for(const [i,j,b] of bloodList){const sx=sxOf(i+.5,j+.5),sy=syOf(i+.5,j+.5);if(sx<-40||sx>W+40||sy<-24||sy>H+24)continue;const c=b?4+((F+i)%3):(F+i+2*j)%4;ctx.drawImage(UX.briver,c*132,0,132,66,Math.round(sx-33*ZK),Math.round(sy-17*ZK),Math.round(66*ZK),Math.round(34*ZK))}}
   if(RFLOAT.length&&LV()&&LV().gen==='grave'&&!isTown())for(const o of RFLOAT){const sx=sxOf(o.x,o.y),sy=syOf(o.x,o.y);if(sx<-60||sx>W+60||sy<-30||sy>H+40)continue;const bob=Math.sin(frame*.04+o.ph)*1.5;ctx.save();ctx.globalAlpha=.92;m1v(o.ty,sx,sy+8+bob,o.v<.5);ctx.restore()}
   for(const [i,j] of lavaList){const sx=sxOf(i+.5,j+.5),sy=syOf(i+.5,j+.5);if(sx<-40||sx>W+40||sy<-24||sy>H+24)continue;const v=tvar[j][i];
@@ -5496,7 +5499,7 @@ function drawWorld(){
   for(const f of fogs){const fx=sxOf(f.x,f.y),fy=syOf(f.x,f.y),r=f.r*TW/2;if(fx<-r||fx>W+r||fy<-r||fy>H+r)continue;
     const sp=lightSprite(LV().fog);if(sp){ctx.globalAlpha=.16;ctx.drawImage(sp,fx-r,fy-r*.6,r*2,r*1.2);ctx.globalAlpha=1}}
   for(const m of motes){const mx=sxOf(m.x,m.y),my=syOf(m.x,m.y)-m.z,a=.5+.5*Math.sin(m.p*3);ctx.fillStyle='rgba('+m.c+','+a+')';if(imOk(UX.pt)){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a;ctx.drawImage(UX.pt,3*32,0,32,32,mx-5,my-5,10,10);ctx.restore()}else ctx.fillRect(mx-1,my-1,2,2);lights.push([mx,my,12,m.c,.35*a])}
-  if(fogCv)ctx.drawImage(fogCv,W/2-camX-GOX,H/2-30-camY-GOY,fogCv.width*FS,fogCv.height*FS);
+  if(fogCv)blitVis(fogCv,W/2-camX-GOX,H/2-30-camY-GOY,FS);
   const px=sxOf(P.x,P.y),py=syOf(P.x,P.y)-24;
   drawLighting(px,py);
   if(LV().gen==='grave'&&!isTown()){ctx.save();ctx.globalCompositeOperation='saturation';ctx.fillStyle='rgba(128,128,128,.42)';ctx.fillRect(-20,-20,W+40,H+40);ctx.restore()}
