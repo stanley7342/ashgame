@@ -221,7 +221,7 @@ html.app .stage{width:100vw!important;height:100vh!important;height:100dvh!impor
       <div class="rar"><span style="color:#d8d2c4">普通</span><span style="color:#5fd068">非凡</span><span style="color:#5b9cf0">稀有</span><span style="color:#b07ce8">極稀有</span><span style="color:#f0a040">傳說</span></div>
     </section>
   </div>
-  <details style="margin:6px 0 0;font-size:12px;color:var(--mute)"><summary style="cursor:pointer;color:var(--gold)">美術素材</summary><p style="margin:6px 0">美術、音效與音樂：全部以 PixelLab 生成。</p></details>
+  <details style="margin:6px 0 0;font-size:12px;color:var(--mute)"><summary style="cursor:pointer;color:var(--gold)">版權與素材</summary><p style="margin:6px 0">© 2026 stanley7342，保留所有權利。未經書面同意，不得複製、修改、散布或用於商業用途。</p><p style="margin:6px 0">美術、音效與音樂：全部以 PixelLab 生成，著作權歸 stanley7342 所有。</p></details>
 </div>
 
 <script>
@@ -5991,7 +5991,7 @@ function drawTitle(){
   const SL=slotList().slice(0,6);if(tSaves&&SL.length){const py=258;txt('選擇存檔',W/2,py+20,'800 14px '+SERIF,'#e8c55a','center',3);
     SL.forEach((n,i)=>{const si=saveInfo(n);if(!si)return;const r=contRect(i),hv=inRect(r,mouse.sx,mouse.sy);if(!ubtn(r,hv?'h':'n',3)){ctx.fillStyle=hv?'rgba(201,162,75,.28)':'rgba(20,16,12,.8)';ctx.fillRect(r.x,r.y,r.w,r.h)}
       txt(n,r.x+r.w/2,r.y+25,'800 15px '+SANS,'#e8c55a','center');txt(si,r.x+r.w/2,r.y+42,'500 11px '+SANS,'#b9ae98','center');const xb={x:r.x+r.w+6,y:r.y+14,w:28,h:28},xh=inRect(xb,mouse.sx,mouse.sy),arm=slotDelArm===n;uiBox(arm?'#8a2a20':xh?'#4a3028':'rgba(20,16,12,.8)','#6e4a3a',xb.x,xb.y,xb.w,xb.h);txt('✕',xb.x+14,xb.y+19,'800 13px '+SANS,arm?'#fff':'#c9a08a','center');if(arm)txt('再點一次刪除',r.x+r.w,r.y+r.h+12,'600 11px '+SANS,'#ff8a6a','right')})}
-  txt('作者：Stanley Huang',W/2,H-18,'700 13px '+SERIF,'#d9c08a','center',3)
+  txt('作者：Stanley Huang',W/2,H-32,'700 13px '+SERIF,'#d9c08a','center',3);txt('© 2026 stanley7342　保留所有權利 All rights reserved.',W/2,H-12,'600 11px '+SANS,'#a8987a','center',2)
 }
 function drawDead(){
   ctx.fillStyle='rgba(6,5,8,.66)';ctx.fillRect(-W,-H,W*4,H*4);

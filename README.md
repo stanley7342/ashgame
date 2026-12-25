@@ -7,3 +7,9 @@
 - 美術、音效與音樂全部以 PixelLab 生成
 
 **遊玩：** https://stanley7342.github.io/ashgame/
+
+## 授權
+
+© 2026 stanley7342，保留所有權利（All rights reserved）。
+
+歡迎在上方網址免費遊玩；未經書面同意，不得複製、修改、散布、重新架設或用於商業用途。詳見 [LICENSE](LICENSE)。
